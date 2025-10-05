@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC
+    "-//mybatis.org//DTD Mapper 3.0//EN"
+    "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.UserMapper">
+
+    <resultMap id="UserResultMap" type="com.example.model.User">
+        <id property="id" column="id" />
+        <result property="name" column="name" />
+        <result property="email" column="email" />
+    </resultMap>
+
+    <!-- a创建用户表 -->
+    <update id="createUserTable">
+        CREATE TABLE IF NOT EXISTS users (
+            id BIGINT AUTO_INCREMENT PRIMARY KEY,
+            name VARCHAR(100) NOT NULL,
+            email VARCHAR(100) NOT NULL
+        )
+    </update>
+
+    <!-- a插入示例数据 -->
+    <insert id="insertSampleData">
+        INSERT INTO users (name, email) VALUES 
+        ('张三', 'zhangsan@example.com'),
+        ('李四', 'lisi@example.com'),
+        ('王五', 'wangwu@example.com')
+    </insert>
+
+    <!-- a根据ID查询用户 -->
+    <select id="getUserById" resultMap="UserResultMap" parameterType="long">
+        SELECT id, name, email FROM users WHERE id = #{id}
+    </select>
+
+    <!-- a查询所有用户 -->
+    <select id="getAllUsers" resultMap="UserResultMap">
+        SELECT id, name, email FROM users ORDER BY id
+    </select>
+
+    <!-- a插入用户 -->
+    <insert id="insertUser" parameterType="com.example.model.User" 
+            useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO users (name, email) VALUES (#{name}, #{email})
+    </insert>
+
+    <!-- a更新用户 -->
+    <update id="updateUser" parameterType="com.example.model.User">
+        UPDATE users SET name = #{name}, email = #{email} WHERE id = #{id}
+    </update>
+
+    <!-- a删除用户 -->
+    <delete id="deleteUser" parameterType="long">
+        DELETE FROM users WHERE id = #{id}
+    </delete>
+
+    <!-- a根据姓名查询用户 -->
+    <select id="getUserByName" resultMap="UserResultMap" parameterType="string">
+        SELECT id, name, email FROM users WHERE name LIKE CONCAT('%', #{name}, '%')
+    </select>
+
+    <!-- a获取用户数量 -->
+    <select id="getUserCount" resultType="int">
+        SELECT COUNT(*) FROM users
+    </select>
+
+     <!-- a删除所有用户（初始化用） -->
+     <delete id="deleteAllUsers">
+        DELETE FROM users
+    </delete>
+</mapper>
